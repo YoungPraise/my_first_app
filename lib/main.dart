@@ -44,13 +44,18 @@ class ItemListScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           final item = items[index];
           return Card(
-            child: ListTile(
-              leading: const Icon(Icons.star),
-              title: Text(item.title),
-              subtitle: Text(item.subtitle),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                children: [
+                  const Icon(Icons.star),
+                  Text(
+                    "${item.title}: this is a very very very very very very very very very very very very very very very very very very very very very very very very very very very very very long text that will not fit inside the width of the screen",
+                  ),
+                ],
+              ),
             ),
-          );
-        },
+          );        },
       ),
     );
   }
