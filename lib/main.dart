@@ -10,43 +10,47 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: "My First App’",
+      title: "My First App",
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
         useMaterial3: true,
       ),
-      home: const Scaffold(
-        body: Center(child: ProfileCard()),
-      ),
+      home: const ItemListScreen(),
     );
   }
 }
 
-class ProfileCard extends StatelessWidget {
-  const ProfileCard({super.key});
+class Item {
+  final String title;
+  final String subtitle;
+  const Item(this.title, this.subtitle);
+}
+
+class ItemListScreen extends StatelessWidget {
+  const ItemListScreen({super.key});
+
+  final List<Item> items = const [
+    Item("Wata fufu and Eru", "My traditional dish"),
+    Item("Bugatti", "My faborite sport car"),
+    Item("Football", "My favorite sport"),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.all(16),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const CircleAvatar(radius: 28, child: Icon(Icons.person)),
-            const SizedBox(width: 16),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                Text("Afongho Hemuel",
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                Text("Mobile App developer"),
-              ],
+    return Scaffold(
+      appBar: AppBar(title: const Text("My Items")),
+      body: ListView.builder(
+        itemCount: items.length,
+        itemBuilder: (context, index) {
+          final item = items[index];
+          return Card(
+            child: ListTile(
+              leading: const Icon(Icons.star),
+              title: Text(item.title),
+              subtitle: Text(item.subtitle),
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
