@@ -49,8 +49,12 @@ class ItemListScreen extends StatelessWidget {
               child: Row(
                 children: [
                   const Icon(Icons.star),
-                  Text(
-                    "${item.title}: this is a very very very very very very very very very very very very very very very very very very very very very very very very very very very very very long text that will not fit inside the width of the screen",
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      "${item.title}: this is a very very very very very very very very very very very very very very very very very very very very very very very very very very very very very long text that will not fit inside the width of the screen",
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ],
               ),
